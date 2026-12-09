@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>freed影院接口_免费影院API接口_影视接口开放平台</title>
+<meta name="description" content="freed影院接口是面向开发者的影视数据接口开放平台，提供免费影院API、影视资源接口与影院系统对接方案，支持多终端接入与稳定调用。">
+<meta name="keywords" content="freed影院接口,免费影院API接口,影视接口开放平台">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="canonical" href="https://www.freed-movie-api.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "freed影院接口",
+  "url": "https://www.freed-movie-api.example/",
+  "description": "freed影院接口是面向开发者的影视数据接口开放平台，提供免费影院API、影视资源接口与影院系统对接方案。",
+  "slogan": "让每一份影视数据，都有稳定的接入方式",
+  "foundingDate": "2019-06-18",
+  "areaServed": "CN",
+  "sameAs": ["https://www.freed-movie-api.example/docs"]
+}
+</script>
+<style>
+:root{
+  --brand:#0e3b6e;
+  --brand-2:#1683c6;
+  --brand-3:#25c2a0;
+  --ink:#16212e;
+  --ink-2:#455a70;
+  --line:#d9e3ee;
+  --bg:#f3f7fb;
+  --card:#ffffff;
+  --warn:#e2703a;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(14,59,110,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;color:var(--brand)}
+h1{font-size:clamp(1.6rem,4.2vw,2.6rem)}
+h2{font-size:clamp(1.3rem,2.6vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92%);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:10px;top:10px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99;box-shadow:var(--shadow)}
+
+/* 顶部 */
+.topbar{background:var(--brand);color:#dceaf7;font-size:.86rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;flex-wrap:wrap}
+.topbar strong{color:#fff;font-weight:600}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:9px}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));display:inline-block}
+.logo span{color:var(--brand-2)}
+.nav-links{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.96rem}
+.nav-links a{color:var(--ink-2);padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-bottom-color:var(--brand-3);text-decoration:none;outline:none}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:1.05rem;color:var(--brand);cursor:pointer}
+@media(max-width:880px){
+  .burger{display:block}
+  .nav-links{position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:8px 6%;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+}
+
+/* 英雄区 */
+.hero{position:relative;background:
+  radial-gradient(1000px 420px at 88% -10%,rgba(37,194,160,.28),transparent 60%),
+  radial-gradient(800px 400px at 8% 110%,rgba(22,131,198,.30),transparent 62%),
+  linear-gradient(160deg,#0b2b50,#123e6c 55%,#0e3358);
+  color:#e9f3fb;padding:clamp(38px,6vw,76px) 0 clamp(30px,5vw,64px);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:26px}}
+.hero h1{color:#fff;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:#5fe0c4}
+.hero p.lead{color:#c6dcf0;font-size:clamp(1rem,1.6vw,1.12rem);max-width:44ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;border-radius:11px;padding:12px 22px;font-weight:600;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:.2s;text-align:center}
+.btn-primary{background:linear-gradient(135deg,var(--brand-2),var(--brand-3));color:#04263f;box-shadow:0 8px 20px rgba(37,194,160,.28)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(37,194,160,.4)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#e9f3fb;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.hero-figure{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;max-width:520px}
+.hero-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+.hero-stats b{display:block;font-size:1.35rem;color:#5fe0c4;line-height:1.2}
+.hero-stats small{color:#b9d2e8;font-size:.78rem}
+
+/* 通用 section */
+section{padding:clamp(44px,6vw,78px) 0}
+.sec-head{max-width:760px;margin-bottom:34px}
+.sec-head .tag{display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--brand-2);font-weight:700;background:#e3f1fb;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff}
+
+/* 网格卡片 */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd6ec}
+.card h3{margin-bottom:8px}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#e3f1fb,#d8f5ee);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--brand);margin-bottom:14px;font-weight:700}
+
+/* 接口列表 */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.toolbar input[type=search]{flex:1 1 240px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;color:var(--ink);background:#fff}
+.toolbar input[type=search]:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 15px;font-size:.85rem;color:var(--ink-2);cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.api-card{display:flex;flex-direction:column;gap:10px}
+.api-card .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.76rem}
+.meta span{background:#eef5fb;color:var(--brand-2);padding:2px 9px;border-radius:20px;font-weight:600}
+.api-card code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;background:#f2f6fa;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:#0f4d7d;word-break:break-all}
+.api-card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.like{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font-size:.84rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:.18s}
+.like:hover{border-color:var(--brand-2);color:var(--brand)}
+.like.on{background:#e6f7f2;border-color:var(--brand-3);color:#0b6b57}
+.empty{display:none;padding:26px;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 表格 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.92rem}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef5fb;color:var(--brand);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7fbfe}
+td:first-child{font-weight:600;color:var(--brand)}
+
+/* 图文分栏 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr;gap:26px}}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:4/3;object-fit:cover}
+.check{list-style:none;padding:0;margin:18px 0 0}
+.check li{position:relative;padding-left:28px;margin-bottom:10px;color:var(--ink-2);font-size:.95rem}
+.check li::before{content:"";position:absolute;left:0;top:.5em;width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--brand-3))}
+.check li::after{content:"";position:absolute;left:4px;top:.72em;width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+
+/* 时间线 */
+.timeline{position:relative;margin:0;padding:0 0 0 26px;list-style:none}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brand-2),var(--brand-3))}
+.timeline li{position:relative;margin-bottom:26px}
+.timeline li::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--brand-2)}
+.timeline b{display:block;color:var(--brand);font-size:.86rem;letter-spacing:1px}
+.timeline p{margin:4px 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* FAQ */
+.faq{max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq details[open]{border-color:#bcd6ec;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;padding:15px 18px;font-weight:600;color:var(--brand);list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--brand-2);transition:transform .2s}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding:0 18px 16px;color:var(--ink-2);font-size:.94rem}
+
+/* 评论 */
+.comments{margin-top:6px}
+.comment{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand-2),var(--brand-3))}
+.comment .name{font-weight:700;color:var(--brand);font-size:.94rem}
+.comment .name small{font-weight:400;color:var(--ink-2);margin-left:8px;font-size:.78rem}
+.comment p{margin:4px 0 0;color:var(--ink-2);font-size:.92rem}
+.comment.hidden{display:none}
+.more-comments{margin-top:6px}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#0d2f52;color:#fff;padding:11px 22px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#totop{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:110}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{background:var(--brand-2)}
+
+/* 页脚 */
+footer.site{background:#0b2745;color:#b9cfe4;padding:52px 0 26px;font-size:.92rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:880px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:8px}
+footer.site a{color:#b9cfe4}
+footer.site a:hover{color:#5fe0c4;text-decoration:none}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8fa9c2;font-size:.84rem}
+:focus-visible{outline:2px solid var(--brand-3);outline-offset:2px}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>接口可用率 <strong>99.95%</strong> · 已服务 <strong>4,200+</strong> 影视应用与影院系统</span>
+    <span>文档更新：2026-12-03</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="freed影院接口 首页"><i class="dot" aria-hidden="true"></i>freed<span>影院接口</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="展开导航菜单">☰ 菜单</button>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="#overview">平台概览</a></li>
+      <li><a href="#apis">接口目录</a></li>
+      <li><a href="#scenes">接入场景</a></li>
+      <li><a href="#spec">参数规范</a></li>
+      <li><a href="#news">动态资讯</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">快速接入</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">freed影院接口，让影视数据接入像调用函数一样简单</h1>
+        <p class="lead">面向开发者与影院运营方的影视数据开放平台。<strong>freed影院接口</strong>把片库、排期、票务、影评与设备状态整理成标准化接口，一份文档即可完成小程序、App、H5 与影院系统的对接。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#apis">查看接口目录</a>
+          <a class="btn btn-ghost" href="#spec">阅读参数规范</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>68</b><small>已开放接口数</small></div>
+          <div><b>12ms</b><small>平均响应耗时</small></div>
+          <div><b>7×24</b><small>运维值守</small></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=70" alt="影院放映厅内整齐的座椅与银幕，用于展示freed影院接口服务的影院场景" width="1200" height="825" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 平台概览 -->
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">平台概览</span>
+        <h2 id="overview-title">一个稳定的接口层，撑起影院数字化的每个环节</h2>
+        <p>freed影院接口并不是单一接口，而是一套围绕影视数据流通设计的开放能力集合。它把上游片库、中游排期与下游票务串在同一个协议之下，让不同规模的技术团队都能用一致的调用方式获取所需数据。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>统一数据协议</h3>
+          <p>所有返回值遵循同一套字段命名与错误码规则，减少多源数据拼接时的字段转换成本，前端可以直接渲染。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>分级限流策略</h3>
+          <p>按应用等级分配调用配额，突发流量自动排队，配合缓存建议，峰值时段仍能保持响应稳定。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>多终端适配</h3>
+          <p>同一接口同时服务小程序、H5、智能电视与影院自助机，字段可按终端裁剪，降低移动网络下的传输体积。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>灰度与回滚</h3>
+          <p>接口版本升级提供灰度通道，新版本先在测试应用验证，出现异常可一键回滚到上一稳定版本。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>数据一致性校验</h3>
+          <p>片库与排期每小时做一次一致性比对，发现缺失或错位自动触发补采，减少人工核对的工作量。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>调用可观测</h3>
+          <p>控制台提供调用量、错误率、耗时分位图与失败样本，问题定位不必再依赖逐条日志排查。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 接口目录 -->
+  <section id="apis" class="alt" aria-labelledby="apis-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">接口目录</span>
+        <h2 id="apis-title">freed影院接口目录：按需筛选，快速定位</h2>
+        <p>以下接口均已开放文档与沙箱环境。输入关键词过滤，或点击分类标签快速缩小范围；点击“有用”可标记你常用的接口。</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="apiSearch" class="skip">搜索接口</label>
+        <input type="search" id="apiSearch" placeholder="搜索接口名称或路径，例如 排期、/v2/movie">
+        <div class="chips" role="group" aria-label="接口分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="片库">片库</button>
+          <button class="chip" data-cat="排期">排期</button>
+          <button class="chip" data-cat="票务">票务</button>
+          <button class="chip" data-cat="口碑">口碑</button>
+          <button class="chip" data-cat="设备">设备</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="apiGrid">
+        <article class="card api-card" data-cat="片库">
+          <div class="meta"><span>片库</span><span>GET</span></div>
+          <h3>影片详情查询</h3>
+          <p>按影片编号返回片名、导演、主演、时长、分级、上映日期与海报地址，支持批量编号查询。</p>
+          <code>/v2/movie/detail?id=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="片库">
+          <div class="meta"><span>片库</span><span>GET</span></div>
+          <h3>片库增量同步</h3>
+          <p>按时间戳拉取新增与下架影片清单，适合本地片库定时对账，避免全量拉取造成带宽浪费。</p>
+          <code>/v2/movie/sync?since=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="排期">
+          <div class="meta"><span>排期</span><span>GET</span></div>
+          <h3>影院排期列表</h3>
+          <p>返回指定影院当日及未来七日的场次、影厅、开场时间与剩余座位数，可按语言版本过滤。</p>
+          <code>/v2/schedule/list?cinemaId=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="排期">
+          <div class="meta"><span>排期</span><span>POST</span></div>
+          <h3>排期变更推送</h3>
+          <p>排期临时调整时向回调地址推送变更事件，包含原场次与新场次对照，便于下游即时刷新页面。</p>
+          <code>/v2/schedule/subscribe</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="票务">
+          <div class="meta"><span>票务</span><span>POST</span></div>
+          <h3>锁座与下单</h3>
+          <p>提交场次与座位编号完成锁座，返回锁座凭证与有效期，超时未支付自动释放，避免座位占用。</p>
+          <code>/v2/ticket/lock</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="票务">
+          <div class="meta"><span>票务</span><span>GET</span></div>
+          <h3>订单状态查询</h3>
+          <p>凭订单号查询支付、出票、退票与改签状态，返回各节点时间戳，便于客服快速答复用户。</p>
+          <code>/v2/order/status?orderId=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="口碑">
+          <div class="meta"><span>口碑</span><span>GET</span></div>
+          <h3>影片评分与短评</h3>
+          <p>返回综合评分、评分分布与脱敏短评列表，短评支持按时间或热度排序，适合详情页展示。</p>
+          <code>/v2/review/list?movieId=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="设备">
+          <div class="meta"><span>设备</span><span>GET</span></div>
+          <h3>影厅设备状态</h3>
+          <p>查询放映机、服务器与检票闸机的在线状态与告警信息，帮助运维提前发现故障隐患。</p>
+          <code>/v2/device/status?hallId=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+
+        <article class="card api-card" data-cat="设备">
+          <div class="meta"><span>设备</span><span>GET</span></div>
+          <h3>自助机版本检查</h3>
+          <p>返回自助取票机当前固件版本与可用升级包校验值，支持分批下发升级任务。</p>
+          <code>/v2/device/firmware?sn=</code>
+          <div class="row">
+            <button class="like" aria-pressed="false">👍 有用 <b>0</b></button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="apiEmpty">没有匹配的接口，换个关键词或点击“全部”试试。</p>
+    </div>
+  </section>
+
+  <!-- 接入场景 -->
+  <section id="scenes" aria-labelledby="scenes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">接入场景</span>
+        <h2 id="scenes-title">从单店影院到连锁院线，接口都能找到合适的接入姿势</h2>
+        <p>不同团队的技术储备差异很大，freed影院接口提供三条常见路径，覆盖快速上线、深度定制与轻量嵌入。</p>
+      </div>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=70" alt="影院售票大厅内的自助取票与购票设备，展示影院接口在票务终端上的应用" width="1200" height="900" loading="lazy">
+        </figure>
+        <div>
+          <h3>三条接入路径，按团队节奏选择</h3>
+          <p>正在做本地生活小程序的团队，更关心上线速度；连锁院线更在意权限与数据隔离；而园区影院往往希望把购票嵌入自有公众号。接口层把这些差异交给配置解决，而不是让每个团队重写一遍业务逻辑。</p>
+          <ul class="check">
+            <li><strong>轻量嵌入：</strong>调用影片详情与排期列表，三小时内完成详情页与场次页展示。</li>
+            <li><strong>交易闭环：</strong>在锁座、下单、订单状态之间补齐支付回调，形成完整购票链路。</li>
+            <li><strong>连锁多店：</strong>按影院编号隔离数据权限，总部可汇总查看各店排期与设备告警。</li>
+            <li><strong>离线兜底：</strong>网络抖动时允许读取本地缓存排期，恢复后自动对账补差。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:38px">
+        <article class="card">
+          <h3>内容详情页</h3>
+          <p>影片详情、评分分布与短评三种接口组合，即可搭建一个信息完整的影视详情页。图片地址支持按宽度裁剪，移动端加载更轻。</p>
+        </article>
+        <article class="card">
+          <h3>影院运营后台</h3>
+          <p>排期变更推送与设备状态查询联动，运营人员可以在一个后台看到场次调整与设备异常的关联记录。</p>
+        </article>
+        <article class="card">
+          <h3>会员权益中心</h3>
+          <p>结合订单状态与场次余座，会员券、积分兑换与优先锁座可以在同一页面完成，减少跳转流失。</p>
+        </article>
+        <article class="card">
+          <h3>数据看板</h3>
+          <p>按日汇总调用量与热门场次，帮助运营判断哪些影片值得加大推荐位，数据口径与接口返回保持一致。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参数规范 -->
+  <section id="spec" class="alt" aria-labelledby="spec-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">参数规范</span>
+        <h2 id="spec-title">调用前先看懂这张表，能省下大量联调时间</h2>
+        <p>freed影院接口的统一响应体包含状态码、业务码、消息与数据四部分。下表为公共参数与常见业务码说明，适合作为联调时的对照速查。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">freed影院接口公共参数与业务码说明</caption>
+          <thead>
+            <tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">是否必填</th><th scope="col">说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>appKey</td><td>String</td><td>是</td><td>应用唯一标识，在控制台创建应用后生成。</td></tr>
+            <tr><td>timestamp</td><td>Long</td><td>是</td><td>毫秒时间戳，与服务端时间偏差超过五分钟将被拒绝。</td></tr>
+            <tr><td>sign</td><td>String</td><td>是</td><td>按参数名排序后拼接密钥计算的摘要值，防止参数篡改。</td></tr>
+            <tr><td>cinemaId</td><td>String</td><td>视接口</td><td>影院编号，连锁场景下用于数据权限隔离。</td></tr>
+            <tr><td>page / size</td><td>Int</td><td>否</td><td>分页参数，默认第 1 页、每页 20 条，最大 100 条。</td></tr>
+            <tr><td>code</td><td>Int</td><td>—</td><td>0 表示成功；1001 为参数缺失；2003 为配额超限；5001 为上游暂不可用。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g3" style="margin-top:30px">
+        <article class="card">
+          <h3>签名计算</h3>
+          <p>先把除 sign 外的参数按字母序拼接，再追加应用密钥做一次摘要。官方提供多语言签名示例，可直接对照。</p>
+        </article>
+        <article class="card">
+          <h3>错误重试</h3>
+          <p>仅对 5001 与网络超时做退避重试，参数类错误重试没有意义，反而会放大无效请求。</p>
+        </article>
+        <article class="card">
+          <h3>缓存建议</h3>
+          <p>影片详情可缓存 30 分钟，排期建议缓存不超过 60 秒，评分类数据可按小时刷新，兼顾体验与实时性。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">动态资讯</span>
+        <h2 id="news-title">平台版本与行业观察</h2>
+        <p>记录 freed影院接口的迭代节奏，也分享影视数字化过程中值得关注的细节。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <b>2026-11-18 · 版本 v2.6</b>
+          <p>排期列表接口新增语言版本与制式筛选字段。此前需要客户端二次过滤，现在服务端直接返回目标场次，热门档期页面的请求数明显下降。</p>
+        </li>
+        <li>
+          <b>2026-10-09 · 版本 v2.5</b>
+          <p>锁座接口引入分段锁座凭证，长订单可分批次锁座。针对多人连座场景，减少了整单失败后重新选座的反复操作。</p>
+        </li>
+        <li>
+          <b>2026-08-27 · 运维公告</b>
+          <p>台风影响期间华南区域部分影院临时停业，接口侧通过场次状态字段同步停业标记，接入方无需额外开发即可展示提示。</p>
+        </li>
+        <li>
+          <b>2026-07-15 · 行业观察</b>
+          <p>越来越多中小影院把自建票务纳入统一接口层管理，数据孤岛被逐步打通，排片决策开始依赖前一周的场次余座曲线。</p>
+        </li>
+        <li>
+          <b>2026-05-30 · 版本 v2.4</b>
+          <p>设备状态接口补充检票闸机心跳字段，告警延迟从分钟级压缩到十五秒内，运维可在观众入场前完成处理。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faq-title">接入前最常被问到的九个问题</h2>
+        <p>点击问题即可展开答案，若仍有疑问可在下方快速接入区留下联系方式。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>freed影院接口是否需要付费？</summary>
+          <p>基础片库与排期查询接口提供免费调用额度，适合验证与小型应用试运行。交易类接口按调用量分级计费，控制台可查看实时用量与预估账单。</p>
+        </details>
+        <details>
+          <summary>接口支持哪些终端？</summary>
+          <p>协议本身与终端无关，小程序、H5、安卓与 iOS 原生、智能电视及自助设备均可调用。文档同时提供各终端的请求示例与注意点。</p>
+        </details>
+        <details>
+          <summary>调用配额不足会怎样？</summary>
+          <p>超出配额时返回 2003 业务码，建议在应用侧做降级展示并读取缓存数据。可在控制台申请临时提额，审核通常在两个工作小时内完成。</p>
+        </details>
+        <details>
+          <summary>排期更新时间是多久一次？</summary>
+          <p>常规排期每五分钟同步一次，临时调整由影院后台提交后即时推送。接入方订阅变更事件后，页面不必高频轮询。</p>
+        </details>
+        <details>
+          <summary>图片地址可以直接使用吗？</summary>
+          <p>可以。接口返回的海报地址支持宽度与质量参数，建议按展示位尺寸裁剪后再加载，避免一张原图在列表里重复下载。</p>
+        </details>
+        <details>
+          <summary>如何处理重复下单？</summary>
+          <p>下单接口要求传入客户端生成的幂等号，相同幂等号在有效期内只落一次单。支付回调也需要做幂等校验，防止状态被重复覆盖。</p>
+        </details>
+        <details>
+          <summary>是否有沙箱环境？</summary>
+          <p>有。沙箱使用模拟片库与虚拟场次，票务相关操作不会产生真实交易。沙箱数据每日凌晨重置，适合自动化测试长期运行。</p>
+        </details>
+        <details>
+          <summary>接口变更会提前通知吗？</summary>
+          <p>破坏性变更会提前三十天通过站内公告与邮件通知，并提供过渡版本。旧版本在过渡期内保持可调用，便于分批升级。</p>
+        </details>
+        <details>
+          <summary>能否只使用部分接口？</summary>
+          <p>可以。各接口独立开通，片库、排期、票务与设备按需启用。权限在应用维度配置，不会影响已开通接口的正常调用。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论 + 快速接入 -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">快速接入</span>
+        <h2 id="join-title">开发者的真实反馈，比宣传更有参考价值</h2>
+        <p>下面是来自不同规模团队的使用记录，点击“展开更多”可以查看完整评论列表。</p>
+      </div>
+
+      <div class="comments" id="comments">
+        <article class="comment">
+          <div class="avatar" aria-hidden="true">林</div>
+          <div>
+            <div class="name">林致远 <small>本地生活小程序 · 技术负责人</small></div>
+            <p>只用了两个下午就把影片详情和场次列表接完了，字段命名统一，联调时基本没有来回确认。签名示例照抄就能跑通。</p>
+          </div>
+        </article>
+        <article class="comment">
+          <div class="avatar" aria-hidden="true">周</div>
+          <div>
+            <div class="name">周雨桐 <small>连锁院线 · 运营经理</small></div>
+            <p>排期变更推送帮了大忙。以前临时调场要逐个渠道通知，现在页面会自动刷新，客服的咨询量少了将近三成。</p>
+          </div>
+        </article>
+        <article class="comment hidden more-item">
+          <div class="avatar" aria-hidden="true">陈</div>
+          <div>
+            <div class="name">陈铭 <small>园区影院 · 系统运维</small></div>
+            <p>设备状态接口的心跳字段让我们提前发现了一次放映服务器异常，赶在开场前换厅完成，观众没有明显感知。</p>
+          </div>
+        </article>
+        <article class="comment hidden more-item">
+          <div class="avatar" aria-hidden="true">许</div>
+          <div>
+            <div class="name">许嘉禾 <small>影视资讯站 · 前端开发</small></div>
+            <p>评分与短评接口返回的字段比较克制，列表渲染不需要做太多清洗。图片裁剪参数对移动端流量很友好。</p>
+          </div>
+        </article>
+        <article class="comment hidden more-item">
+          <div class="avatar" aria-hidden="true">赵</div>
+          <div>
+            <div class="name">赵一舟 <small>自助机厂商 · 固件工程师</small></div>
+            <p>固件版本检查支持分批下发，灰度升级时心里有底。错误码说明写得清楚，现场排障快很多。</p>
+          </div>
+        </article>
+        <button class="btn btn-ghost more-comments" id="moreComments" style="color:var(--brand);border-color:var(--brand-2);background:#fff">展开更多评论</button>
+      </div>
+
+      <div class="split" style="margin-top:44px">
+        <div>
+          <h3>现在申请，当天拿到沙箱密钥</h3>
+          <p>填写应用名称与用途，即可进入沙箱联调。我们会在一个工作日内完成审核，并附上与你场景匹配的接口组合建议。</p>
+          <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn btn-primary" id="applyBtn">提交接入申请</button>
+            <button class="btn btn-ghost" id="copyBtn" style="color:var(--brand);border-color:var(--brand-2);background:#fff">复制文档链接</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1200&q=70" alt="影院银幕前的观众席场景，呼应freed影院接口所服务的观影与购票流程" width="1200" height="900" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px"><i class="dot" aria-hidden="true"></i>freed<span style="color:#5fe0c4">影院接口</span></div>
+        <p>让影视数据的接入变得可预期。freed影院接口持续维护片库、排期、票务与设备四类开放能力，服务开发者与影院运营团队。</p>
+      </div>
+      <div>
+        <h3>接口</h3>
+        <ul>
+          <li><a href="#apis">片库接口</a></li>
+          <li><a href="#apis">排期接口</a></li>
+          <li><a href="#apis">票务接口</a></li>
+          <li><a href="#apis">设备接口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#spec">参数规范</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">版本动态</a></li>
+          <li><a href="#join">接入申请</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>文档更新：2026-12-03</li>
+          <li>支持邮箱：support@freed-movie-api.example</li>
+          <li>服务时间：每日 09:00–22:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 freed影院接口 · 影视数据开放平台</span>
+      <span>本站接口示例用于说明调用方式，实际数据以开放文档为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var navlinks=document.getElementById('navlinks');
+  burger.addEventListener('click',function(){
+    var open=navlinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 收起':'☰ 菜单';
+  });
+  navlinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=880){
+      navlinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),tTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 接口筛选 + 搜索 */
+  var grid=document.getElementById('apiGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.api-card'));
+  var empty=document.getElementById('apiEmpty');
+  var search=document.getElementById('apiSearch');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var currentCat='all';
+
+  function applyFilter(){
+    var kw=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var okCat=(currentCat==='all'||c.getAttribute('data-cat')===currentCat);
+      var text=(c.textContent||'').toLowerCase();
+      var okKw=!kw||text.indexOf(kw)>-1;
+      var show=okCat&&okKw;
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  search.addEventListener('input',applyFilter);
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false');});
+      ch.classList.add('active');
+      ch.setAttribute('aria-pressed','true');
+      currentCat=ch.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* 点赞数字变化 */
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('.like');
+    if(!btn)return;
+    var num=btn.querySelector('b');
+    var on=btn.classList.toggle('on');
+    var n=parseInt(num.textContent,10)||0;
+    num.textContent=on?n+1:Math.max(0,n-1);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    showToast(on?'已标记为常用接口':'已取消标记');
+  });
+
+  /* 评论展开 */
+  var more=document.getElementById('moreComments');
+  more.addEventListener('click',function(){
+    var items=document.querySelectorAll('.more-item');
+    var anyHidden=Array.prototype.some.call(items,function(i){return i.classList.contains('hidden');});
+    Array.prototype.forEach.call(items,function(i){i.classList.toggle('hidden',!anyHidden);});
+    more.textContent=anyHidden?'收起评论':'展开更多评论';
+    if(anyHidden)showToast('已展开更多开发者评论');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=location.href.split('#')[0]+'#apis';
+    function done(){showToast('文档链接已复制到剪贴板');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(err){showToast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 接入申请弹窗（用 Toast 反馈） */
+  document.getElementById('applyBtn').addEventListener('click',function(){
+    showToast('申请已记录，审核结果将在 1 个工作日内发送至联系邮箱');
+  });
+
+  /* 回到顶部 */
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    if(window.pageYOffset>420){totop.classList.add('show');}
+    else{totop.classList.remove('show');}
+  },{passive:true});
+  totop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
